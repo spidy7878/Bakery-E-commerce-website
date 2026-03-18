@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CRUMBLISS – Freshly Baked Happiness</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              warmBlack: "#0b0a09",
+              warmGold: "#f5d28c",
+            },
+            fontFamily: {
+              playfair: ["Playfair Display", "serif"],
+              inter: ["Inter", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+
+    <!-- GSAP + ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <style>
+      body {
+        background-color: #0b0a09;
+        overflow-x: hidden;
+        margin: 0;
+        padding: 0;
+      }
+
+      #canvas-container {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        z-index: 0;
+      }
+
+      canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .overlay-section {
+        position: fixed;
+        width: 100%;
+        height: 100vh;
+        top: 0;
+        left: 0;
+        display: flex;
+        pointer-events: none; /* Allow scrolling through */
+        z-index: 10;
+      }
+
+      .glass-panel {
+        background: rgba(255, 255, 255, 0.03);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+        pointer-events: auto; /* Allow interaction with buttons */
+      }
+
+      .text-shadow-glow {
+        text-shadow: 0 0 25px rgba(245, 210, 140, 0.2);
+      }
+
+      /* Hide scrollbar for cleaner look */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #0b0a09;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #333;
+        border-radius: 4px;
+      }
+    </style>
+  </head>
+  <body class="font-inter text-white antialiased">
+    <!-- Fixed Canvas Background -->
+    <div id="canvas-container">
+      <canvas id="hero-canvas"></canvas>
+    </div>
+
+    <!-- Scroll Content Wrapper (500vh to simulate scroll distance) -->
+    <div id="scroll-wrapper" style="height: 500vh; position: relative"></div>
+
+    <!-- Section 1: Hero (Center) -->
+    <div class="overlay-section items-center justify-center" id="section-1">
+      <div
+        class="glass-panel p-12 md:p-16 rounded-2xl text-center transform translate-y-8"
+        id="content-1"
+      >
+        <h1
+          class="font-playfair text-6xl md:text-8xl font-bold text-white mb-4 tracking-tight text-shadow-glow"
+        >
+          CRUMBLISS
+        </h1>
+        <p
+          class="text-xl md:text-2xl text-warmGold uppercase tracking-[0.2em] font-light"
+        >
+          Freshly Baked Happiness
+        </p>
+      </div>
+    </div>
+
+    <!-- Section 2: Precision (Bottom Left) -->
+    <div
+      class="overlay-section items-end justify-start p-8 md:p-24"
+      id="section-2"
+    >
+      <div
+        class="glass-panel p-10 rounded-xl max-w-lg transform translate-y-8 opacity-0"
+        id="content-2"
+      >
+        <h2
+          class="font-playfair text-4xl md:text-5xl font-bold mb-4 text-warmGold"
+        >
+          Crafted with Precision
+        </h2>
+        <p class="text-lg text-gray-300 leading-relaxed font-light">
+          Premium Ingredients Only. Sourced from the finest suppliers to ensure
+          every bite is perfection.
+        </p>
+      </div>
+    </div>
+
+    <!-- Section 3: Texture (Bottom Right) -->
+    <div
+      class="overlay-section items-end justify-end p-8 md:p-24"
+      id="section-3"
+    >
+      <div
+        class="glass-panel p-10 rounded-xl max-w-lg text-right transform translate-y-8 opacity-0"
+        id="content-3"
+      >
+        <h2
+          class="font-playfair text-4xl md:text-5xl font-bold mb-4 text-warmGold"
+        >
+          Melt-in-Mouth Texture
+        </h2>
+        <p class="text-lg text-gray-300 leading-relaxed font-light">
+          Baked Fresh Daily. Our signature slow-baking process creates an
+          unforgettable texture that defies gravity.
+        </p>
+      </div>
+    </div>
+
+    <!-- Section 4: CTA (Center) -->
+    <div class="overlay-section items-center justify-center" id="section-4">
+      <div
+        class="glass-panel p-16 rounded-3xl text-center flex flex-col items-center transform translate-y-8 opacity-0"
+        id="content-4"
+      >
+        <h2
+          class="font-playfair text-5xl md:text-7xl font-bold mb-8 text-white text-shadow-glow"
+        >
+          Taste the Luxury
+        </h2>
+        <button
+          onclick="alert('Order placed!')"
+          class="bg-gradient-to-r from-warmGold to-[#d4af37] text-warmBlack font-playfair font-bold text-xl px-12 py-4 rounded-full hover:scale-105 transition-transform duration-300 shadow-[0_10px_40px_rgba(245,210,140,0.3)] uppercase tracking-wider cursor-pointer"
+        >
+          Shop Now
+        </button>
+      </div>
+    </div>
+
+    <script>
+      // --- Configuration ---
+      const frameCount = 40; // Using 40 frames from public/cookies
+      const images = [];
+      const canvas = document.getElementById("hero-canvas");
+      const ctx = canvas.getContext("2d");
+
+      // --- Resize Handling ---
+      const resizeCanvas = () => {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        render(Math.round(cookieState.frame)); // Re-render current frame on resize
+      };
+      window.addEventListener("resize", resizeCanvas);
+      resizeCanvas();
+
+      // --- Image Preloading ---
+      // Path: /cookies/ezgif-frame-XXX.png
+      // 1-based index in filename, 0-based index in logic
+      const currentFrame = (index) =>
+        `/cookies/ezgif-frame-${(index + 1).toString().padStart(3, "0")}.png`;
+
+      let imagesLoaded = 0;
+      const preloadImages = () => {
+        for (let i = 0; i < frameCount; i++) {
+          const img = new Image();
+          img.src = currentFrame(i);
+          img.onload = () => {
+            imagesLoaded++;
+            if (imagesLoaded === 1) {
+              render(0); // Render first frame as soon as it loads
+            }
+          };
+          images.push(img);
+        }
+      };
+
+      const cookieState = {
+        frame: 0,
+      };
+
+      // --- Render Loop ---
+      const render = (index) => {
+        if (index < 0) index = 0;
+        if (index >= frameCount) index = frameCount - 1;
+
+        // Clear canvas
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        // Draw Image (Cover Fit)
+        const img = images[index];
+        if (img && img.complete) {
+          const hRatio = canvas.width / img.width;
+          const vRatio = canvas.height / img.height;
+          const ratio = Math.max(hRatio, vRatio); // 'cover' fit
+
+          const centerShift_x = (canvas.width - img.width * ratio) / 2;
+          const centerShift_y = (canvas.height - img.height * ratio) / 2;
+
+          ctx.drawImage(
+            img,
+            0,
+            0,
+            img.width,
+            img.height,
+            centerShift_x,
+            centerShift_y,
+            img.width * ratio,
+            img.height * ratio
+          );
+        }
+      };
+
+      // --- Initialization ---
+      preloadImages();
+
+      // --- GSAP Animation ---
+      gsap.registerPlugin(ScrollTrigger);
+
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: "#scroll-wrapper",
+          start: "top top",
+          end: "bottom bottom",
+          scrub: 1,
+        },
+      });
+
+      // 1. Frame Animation (runs throughout)
+      // Map scroll 0-100% to frame 0-39
+      tl.to(
+        cookieState,
+        {
+          frame: frameCount - 1,
+          ease: "none",
+          duration: 10, // Normalized duration for the whole timeline
+          onUpdate: () => {
+            render(Math.round(cookieState.frame));
+          },
+        },
+        0
+      );
+
+      // 2. Text Animations (staggered relative to scroll progress)
+      // Timeline total duration is 10
+
+      // Section 1: Hero
+      // Starts visible, fades out by 15% scroll (time 1.5)
+      tl.to(
+        "#content-1",
+        {
+          opacity: 0,
+          y: -50,
+          duration: 1.5,
+          ease: "power2.in",
+        },
+        0
+      );
+
+      // Section 2: Precision
+      // Enters at 20% (time 2), Exits at 40% (time 4)
+      tl.fromTo(
+        "#content-2",
+        { opacity: 0, y: 50 },
+        { opacity: 1, y: 0, duration: 1, ease: "power2.out" },
+        2
+      );
+      tl.to(
+        "#content-2",
+        { opacity: 0, y: -50, duration: 1, ease: "power2.in" },
+        4
+      );
+
+      // Section 3: Texture
+      // Enters at 55% (time 5.5), Exits at 75% (time 7.5)
+      tl.fromTo(
+        "#content-3",
+        { opacity: 0, y: 50 },
+        { opacity: 1, y: 0, duration: 1, ease: "power2.out" },
+        5.5
+      );
+      tl.to(
+        "#content-3",
+        { opacity: 0, y: -50, duration: 1, ease: "power2.in" },
+        7.5
+      );
+
+      // Section 4: CTA
+      // Enters at 85% (time 8.5), Stays visible
+      tl.fromTo(
+        "#content-4",
+        { opacity: 0, y: 50 },
+        { opacity: 1, y: 0, duration: 1, ease: "power2.out" },
+        8.5
+      );
+    </script>
+  </body>
+</html>
